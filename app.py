@@ -199,5 +199,116 @@ if st.button("Generate Interview Questions 🚀"):
             st.error(f"Something went wrong: {error}")
 
 
-             
+            ##colour
+
+# Custom CSS Styling
+st.markdown("""
+<style>
+
+/* Main Background */
+.stApp {
+    background: linear-gradient(
+        135deg,
+        #E0F2FE,
+        #F3E8FF,
+        #FCE7F3
+    );
+}
+
+/* Main Title */
+h1 {
+    color: #4F46E5 !important;
+    text-align: center;
+    font-weight: 800 !important;
+}
+
+/* Subheadings */
+h2, h3 {
+    color: #312E81 !important;
+}
+
+/* Caption */
+.stCaption {
+    color: #7C3AED !important;
+    text-align: center;
+}
+
+/* Normal Text */
+p, label {
+    color: #1E293B;
+}
+
+/* Select Boxes */
+div[data-baseweb="select"] > div {
+    background-color: #FFFFFF;
+    border: 2px solid #A78BFA;
+    border-radius: 10px;
+}
+
+/* Buttons */
+.stButton > button {
+    background: linear-gradient(
+        90deg,
+        #6366F1,
+        #A855F7
+    );
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 25px;
+    font-weight: bold;
+    width: 100%;
+    transition: 0.3s;
+}
+
+/* Button Hover */
+.stButton > button:hover {
+    background: linear-gradient(
+        90deg,
+        #7C3AED,
+        #EC4899
+    );
+    color: white;
+    transform: scale(1.02);
+}
+
+/* Sidebar */
+section[data-testid="stSidebar"] {
+    background: linear-gradient(
+        180deg,
+        #312E81,
+        #6D28D9
+    );
+}
+
+/* Sidebar Text */
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3 {
+    color: white !important;
+}
+
+/* Expanders */
+.streamlit-expanderHeader {
+    background-color: #DDD6FE;
+    border-radius: 10px;
+    color: #312E81 !important;
+    font-weight: bold;
+}
+
+/* Success Message */
+div[data-testid="stAlert"] {
+    border-radius: 12px;
+}
+
+/* Result Container */
+.stMarkdown {
+    line-height: 1.8;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
                     
