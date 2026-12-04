@@ -1,35 +1,4 @@
-import streamlit as st
-from groq import Groq
-st.set_page_config(page_title="🤖ai_interview_assist")
-st.title("🤖AI INTERVIEW ASSISTANT")
-st.caption("Created by ASHNA ")
 
-role= st.selectbox("Job role",
-                   ["python developer","java developer","data analyst","full stack developer "])
-
-key = st.secrets["GROQ_API_KEY"]
-client = Groq(api_key= key)
-
-prompt="Generate 5 interview questions for the role of "+role
-if st.button("Generate response"):
-  response = client.chat.completions.create(
-    model="openai/gpt-oss-120b",
-    messages=[
-        {
-            "role" : "system",
-            "content": " you are a 10 years experienced technical interviewer."
-        },
-        { 
-            "role":"user",
-            "content": prompt
-        }],
-   
-    temperature=0.7,
-    max_tokens=1000
-)
-  output = response.choices[0].message.content
-  st.write(output)
-  
 import streamlit as st
 from groq import Groq
 
@@ -46,7 +15,7 @@ st.caption("Developed by Ashna S")
 
 st.write("Prepare yourself for your dream job! 🚀")
 
-# Job Role Selection
+# Job Role Selection - Drop-down
 job_role = st.selectbox(
     "Select Your Job Role",
     [
@@ -58,9 +27,9 @@ job_role = st.selectbox(
     ]
 )
 
-# Difficulty Level Selection
-difficulty = st.selectbox(
-    "Select Your Difficulty Level",
+# Experience Level Selection
+experience = st.selectbox(
+    "Select Your Experience Level",
     [
         "Beginner",
         "Intermediate",
@@ -68,25 +37,26 @@ difficulty = st.selectbox(
     ]
 )
 
-# Sidebar - Profile and Project Details
+# Sidebar - Profile Details
 with st.sidebar:
 
     with st.expander("👤 My Profile", expanded=False):
 
         st.write("Name: Ashna S")
-        st.write("Year: 3rd Year")
+        st.write("Age: 19")
         st.write("College: Sethu Institute of Technology")
+        st.write("Department: Artificial Intelligence and Data Science")
+        st.write("Year: 3rd Year")
 
         st.write("### About Me")
 
         st.write("""
         Hello! I am Ashna S.
-
         I am pursuing B.Tech Artificial Intelligence
         and Data Science at Sethu Institute of Technology.
 
-        I am interested in Artificial Intelligence,
-        Machine Learning and Data Science.
+        I am interested in Python, Machine Learning
+        and Artificial Intelligence.
         """)
 
     # Project Information
@@ -95,24 +65,23 @@ with st.sidebar:
         st.write("### AI Interview Preparation Assistant")
 
         st.write("""
-        This application helps students prepare
-        for technical interviews.
+        This application helps students prepare for
+        technical interviews.
 
         It generates interview questions based on
-        the selected job role and difficulty level.
+        the selected job role and experience level.
 
         It uses Groq AI models to generate
         intelligent interview questions.
         """)
 
-# AI Model Selection
+# AI Model Selection - Radio Button
 st.sidebar.subheader("🤖 Choose AI Model")
 
 selected_model = st.sidebar.radio(
     "Select Model",
     [
         "GPT-OSS",
-        "GPT-OSS-20B",
         "QWEN"
     ]
 )
@@ -120,21 +89,18 @@ selected_model = st.sidebar.radio(
 # Model Configuration
 model_options = {
     "GPT-OSS": "openai/gpt-oss-120b",
-    "GPT-OSS-20B": "openai/gpt-oss-20b",
     "QWEN": "qwen/qwen3-32b"
 }
 
 # Generate Button
 if st.button("Generate Interview Questions 🚀"):
 
-    # Loading Spinner
+    # Loading Animation
     with st.spinner("Generating Interview Questions..."):
 
         try:
-
             # API Configuration
             api_key = st.secrets["GROQ_API_KEY"]
-
             client = Groq(api_key=api_key)
 
             # Prompt Creation
@@ -143,19 +109,10 @@ if st.button("Generate Interview Questions 🚀"):
             for the following details.
 
             Job Role: {job_role}
+            Experience Level: {experience}
 
-            Difficulty Level: {difficulty}
-
-            Questions should be relevant to the
-            selected job role and difficulty level.
-
-            If Beginner, generate basic questions.
-
-            If Intermediate, generate moderate
-            technical questions.
-
-            If Advanced, generate challenging
-            technical questions.
+            Questions should be relevant to the selected
+            job role and experience level.
 
             Number the questions from 1 to 5.
             """
@@ -172,8 +129,6 @@ if st.button("Generate Interview Questions 🚀"):
                         You are an experienced technical
                         interviewer who helps students
                         prepare for job interviews.
-                        Generate clear and relevant
-                        technical interview questions.
                         """
                     },
                     {
@@ -197,6 +152,10 @@ if st.button("Generate Interview Questions 🚀"):
         except Exception as error:
 
             st.error(f"Something went wrong: {error}")
+
+
+
+
 
 
             ##colour
